@@ -1,0 +1,40 @@
+CREATE DATABASE QLHTT
+CREATE TABLE course (
+    course_id SERIAL PRIMARY KEY,
+    course_name VARCHAR(150) NOT NULL,
+    instructor_name VARCHAR(100) NOT NULL,
+    duration_hours INTEGER NOT NULL,
+    price NUMERIC(12, 2) NOT NULL
+);
+
+INSERT INTO course ( course_name, instructor_name,  duration_hours, price)
+VALUES
+    ('SQL cơ bản', 'Nguyễn Văn An', 20, 600000),
+    ('SQL nâng cao', 'Trần Minh Tuấn', 40, 1500000),
+    ('Lập trình Java Demo', 'Lê Hoàng Nam', 35, 800000),
+    ('Python cho người mới', 'Phạm Thu Hà', 25, 700000),
+    ('Phát triển Web Fullstack', 'Đỗ Minh Đức', 60, 2500000),
+    ('PostgreSQL thực chiến', 'Nguyễn Hải Long', 45, 1800000),
+    ('Demo khóa học miễn phí', 'Trần Thị Lan', 10, 0);
+
+UPDATE course
+SET price = price * 1.15
+WHERE duration_hours > 30;
+
+DELETE FROM course
+WHERE course_name ILIKE '%Demo%';
+
+SELECT *
+FROM course
+WHERE course_name ILIKE '%SQL%';
+
+SELECT *
+FROM course
+WHERE price BETWEEN 500000 AND 2000000
+ORDER BY price DESC
+LIMIT 3
+OFFSET 0;
+
+SELECT *
+FROM course
+ORDER BY course_id;
